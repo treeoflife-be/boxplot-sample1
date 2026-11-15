@@ -55,7 +55,8 @@ with inputs[4]:
 
 figure = go.Figure(
     go.Box(
-        x=[""],
+        y=[""],
+        orientation="h",
         lowerfence=[minimum],
         q1=[q1],
         median=[median],
@@ -75,14 +76,14 @@ figure = go.Figure(
 )
 padding = max((maximum - minimum) * 0.1, 1)
 figure.update_layout(
-    height=500,
+    height=320,
     margin={"l": 40, "r": 30, "t": 20, "b": 30},
     showlegend=False,
-    xaxis={"visible": False},
-    yaxis={
+    xaxis={
         "range": [minimum - padding, maximum + padding],
         "gridcolor": "#e2e8f0",
         "zeroline": False,
     },
+    yaxis={"visible": False},
 )
 st.plotly_chart(figure, width="stretch", config={"displayModeBar": False})
